@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motiva Rosa</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #ffe6ef;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    color: #713c53;
+}
+
+.app {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff0f5, #ffd9e7);
+    padding: 22px;
+    position: relative;
+    padding-bottom: 100px;
+}
+
+header {
+    text-align: center;
+    padding: 18px 0 25px;
+}
+
+.logo {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+header h1 {
+    color: #d63384;
+    font-size: 29px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #a65c7b;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.section-title {
+    font-size: 17px;
+    margin: 15px 0;
+    color: #a82e65;
+}
+
+.categories {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+}
+
+.categories button {
+    border: none;
+    background: white;
+    color: #bd4e7d;
+    border-radius: 20px;
+    padding: 11px 16px;
+    white-space: nowrap;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.categories button.active {
+    background: #e75491;
+    color: white;
+}
+
+.quote-card {
+    background: white;
+    border-radius: 25px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px #dc77a133;
+    margin: 15px 0 20px;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.quote-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+#quote {
+    font-size: 22px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #963c66;
+}
+
+#author {
+    margin-top: 18px;
+    color: #d45b91;
+    font-size: 13px;
+}
+
+.main-button {
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, #ee6a9e, #d63384);
+    color: white;
+    border-radius: 18px;
+    padding: 17px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 12px #d6338444;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.action-button {
+    flex: 1;
+    border: none;
+    background: white;
+    padding: 14px 8px;
+    border-radius: 15px;
+    color: #bd4e7d;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.action-button span {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.panel {
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px #dc77a122;
+}
+
+.panel h3 {
+    color: #c43d78;
+    margin-bottom: 13px;
+}
+
+textarea, input {
+    width: 100%;
+    border: 1px solid #f2b6ce;
+    border-radius: 12px;
+    padding: 13px;
+    font-family: inherit;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+textarea {
+    height: 85px;
+    resize: vertical;
+}
+
+.small-button {
+    background: #e75491;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.favorite-item {
+    background: #fff0f5;
+    padding: 13px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.favorite-item button {
+    border: none;
+    background: transparent;
+    color: #d63384;
+    margin-top: 8px;
+    cursor: pointer;
+    margin-right: 12px;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 13px 5px;
+    box-shadow: 0 -4px 15px #b94c771c;
+    z-index: 10;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: #bd6488;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+nav span {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #ad6684;
+    margin-top: 25px;
+}
+
+@media (min-width: 431px) {
+    .app {
+        box-shadow: 0 0 30px #d76c9a33;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">🌸</div>
+    <h1>MOTIVA ROSA</h1>
+    <p>Un pensamiento positivo para cada día 💗</p>
+</header>
+
+<section id="inicio">
+
+<h3 class="section-title">✨ Elige tu inspiración</h3>
+
+<div class="categories">
+    <button class="active" onclick="selectCategory('Todas',this)">Todas</button>
+    <button onclick="selectCategory('Amor propio',this)">💗 Amor propio</button>
+    <button onclick="selectCategory('Éxito',this)">🏆 Éxito</button>
+    <button onclick="selectCategory('Felicidad',this)">🌻 Felicidad</button>
+    <button onclick="selectCategory('Superación',this)">🦋 Superación</button>
+    <button onclick="selectCategory('Vida',this)">🌷 Vida</button>
+</div>
+
+<div class="quote-card">
+    <div class="quote-icon">💖</div>
+    <p id="quote">Cree en ti, porque eres capaz de lograr cosas maravillosas.</p>
+    <p id="author">— MOTIVA ROSA</p>
+</div>
+
+<button class="main-button" onclick="generateQuote()">
+    ✨ GENERAR OTRA FRASE
+</button>
+
+<div class="actions">
+    <button class="action-button" onclick="saveFavorite()">
+        <span>❤️</span> Favorito
+    </button>
+    <button class="action-button" onclick="copyQuote()">
+        <span>📋</span> Copiar
+    </button>
+    <button class="action-button" onclick="shareQuote()">
+        <span>📲</span> Compartir
+    </button>
+</div>
+
+</section>
+
+<section id="favoritos" class="hidden">
+    <h2 class="section-title">❤️ Mis frases favoritas</h2>
+    <div id="favoriteList"></div>
+</section>
+
+<section id="crear" class="hidden">
+    <h2 class="section-title">🌸 Crear mi propia frase</h2>
+
+    <div class="panel">
+        <h3>Escribe una frase positiva</h3>
+        <textarea id="customQuote"
+        placeholder="Escribe aquí tu frase motivadora..."></textarea>
+
+        <button class="small-button" onclick="addCustomQuote()">
+            + Agregar frase
+        </button>
+    </div>
+</section>
+
+<footer>
+    Hecho con 💗 para inspirar tu vida.
+    <br>© 2026 MOTIVA ROSA
+</footer>
+
+</div>
+
+<nav>
+    <button onclick="showSection('inicio')">
+        <span>🏠</span>Inicio
+    </button>
+
+    <button onclick="showSection('favoritos')">
+        <span>❤️</span>Favoritos
+    </button>
+
+    <button onclick="showSection('crear')">
+        <span>✍️</span>Crear frase
+    </button>
+</nav>
+
+<script>
+
+const quotes = [
+    {text:"Cree en ti, porque eres capaz de lograr cosas maravillosas.", category:"Amor propio"},
+    {text:"Eres más fuerte de lo que imaginas y más valiente de lo que crees.", category:"Amor propio"},
+    {text:"Nunca dejes de amarte y valorar lo maravillosa que eres.", category:"Amor propio"},
+    {text:"Cada pequeño esfuerzo te acerca a un gran éxito.", category:"Éxito"},
+    {text:"Los sueños se cumplen cuando trabajas con fe y perseverancia.", category:"Éxito"},
+    {text:"No tengas miedo de comenzar de nuevo, esta vez sabes más.", category:"Éxito"},
+    {text:"La felicidad está en disfrutar las pequeñas cosas de la vida.", category:"Felicidad"},
+    {text:"Sonríe, hoy tienes una nueva oportunidad para ser feliz.", category:"Felicidad"},
+    {text:"La vida es más bonita cuando agradeces lo que tienes.", category:"Felicidad"},
+    {text:"No importa cuántas veces caigas, lo importante es levantarte.", category:"Superación"},
+    {text:"Cada dificultad es una oportunidad para demostrar tu fortaleza.", category:"Superación"},
+    {text:"Las tormentas también pasan, nunca pierdas la esperanza.", category:"Superación"},
+    {text:"Vive cada día con amor, esperanza y gratitud.", category:"Vida"},
+    {text:"Tu historia todavía tiene muchas páginas maravillosas por escribir.", category:"Vida"},
+    {text:"Disfruta el presente, porque cada momento es un regalo.", category:"Vida"}
+];
+
+let currentQuote = quotes[0];
+let currentCategory = "Todas";
+
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+function generateQuote() {
+
+    let available = quotes.filter(q =>
+        currentCategory === "Todas" ||
+        q.category === currentCategory
+    );
+
+    if (available.length === 0) return;
+
+    let random = Math.floor(Math.random() * available.length);
+
+    currentQuote = available[random];
+
+    document.getElementById("quote").textContent =
+        currentQuote.text;
+
+    document.getElementById("author").textContent =
+        "— " + currentQuote.category.toUpperCase();
+}
+
+function selectCategory(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".categories button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    generateQuote();
+}
+
+function saveFavorite() {
+
+    if (!favorites.includes(currentQuote.text)) {
+        favorites.push(currentQuote.text);
+
+        localStorage.setItem(
+            "favorites",
+            JSON.stringify(favorites)
+        );
+
+        alert("❤️ ¡Frase guardada en favoritos!");
+    } else {
+        alert("Esta frase ya está en tus favoritos.");
+    }
+}
+
+function showFavorites() {
+
+    let list = document.getElementById("favoriteList");
+
+    list.innerHTML = "";
+
+    if (favorites.length === 0) {
+        list.innerHTML = "<p>Todavía no tienes frases favoritas. 💗</p>";
+        return;
+    }
+
+    favorites.forEach((quote, index) => {
+
+        let item = document.createElement("div");
+        item.className = "favorite-item";
+
+        let text = document.createElement("p");
+        text.textContent = "💗 " + quote;
+
+        let remove = document.createElement("button");
+        remove.textContent = "🗑 Eliminar";
+        remove.onclick = () => deleteFavorite(index);
+
+        let copy = document.createElement("button");
+        copy.textContent = "📋 Copiar";
+        copy.onclick = () => copyText(quote);
+
+        item.appendChild(text);
+        item.appendChild(remove);
+        item.appendChild(copy);
+
+        list.appendChild(item);
+    });
+}
+
+function deleteFavorite(index) {
+
+    favorites.splice(index, 1);
+
+    localStorage.setItem(
+        "favorites",
+        JSON.stringify(favorites)
+    );
+
+    showFavorites();
+}
+
+function copyText(text) {
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+        .then(() => alert("¡Frase copiada! 💗"))
+        .catch(() => alert("No se pudo copiar la frase."));
+    } else {
+        let area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        alert("¡Frase copiada! 💗");
+    }
+}
+
+function copyQuote() {
+    copyText(currentQuote.text);
+}
+
+function shareQuote() {
+
+    if (navigator.share) {
+        navigator.share({
+            title: "MOTIVA ROSA",
+            text: currentQuote.text
+        }).catch(() => {});
+    } else {
+        copyQuote();
+        alert("Copia la frase y compártela con tus amigos.");
+    }
+}
+
+function addCustomQuote() {
+
+    let text = document.getElementById("customQuote").value.trim();
+
+    if (text.length < 5) {
+        alert("Escribe una frase un poco más larga.");
+        return;
+    }
+
+    quotes.push({
+        text: text,
+        category: "Personalizada"
+    });
+
+    document.getElementById("customQuote").value = "";
+
+    alert("🌸 ¡Tu frase fue agregada correctamente!");
+
+    currentCategory = "Todas";
+    generateQuote();
+    showSection("inicio");
+}
+
+function showSection(section) {
+
+    ["inicio", "favoritos", "crear"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(section).classList.remove("hidden");
+
+    if (section === "favoritos") {
+        showFavorites();
+    }
+}
+
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
